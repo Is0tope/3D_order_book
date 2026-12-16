@@ -1,6 +1,6 @@
 import './style.css'
 import { BookAnimation } from './BookAnimation'
-import Stats from 'three/examples/jsm/libs/stats.module'
+import Stats from 'three/examples/jsm/libs/stats.module.js'
 import { L2Book } from './L2Book'
 import { OrderBookEvent, TradeEvent } from './feedhandlers/Feedhandler'
 import { FeedManager } from './FeedManager'
@@ -11,8 +11,8 @@ import { Clock, Color, Fog, HemisphereLight, PerspectiveCamera, PointLight, Scen
 
 // How often to update the animation
 const UPDATE_PERIOD_MS = 50
-const INITIAL_EXCHANGE = 'BitMEX'
-const INITIAL_SYMBOL = 'XBTUSD'
+const INITIAL_EXCHANGE = 'Kraken'
+const INITIAL_SYMBOL = 'XBT/USD'
 const MAX_DEPTH = 400
 const NUM_TICKS_PER_SIDE = 200
 
@@ -43,7 +43,7 @@ const ambient = new HemisphereLight( 0x999999 ); // soft white light
 scene.add( ambient );
 
 // Add a point light to add some shadows
-const light = new PointLight( 0x999999, 1.1);
+const light = new PointLight( 0x999999, 1.1, 0, 0 );
 light.position.set( 0, 100, -100 );
 scene.add(light);
 
@@ -53,7 +53,7 @@ scene.background = backgroundColor
 scene.fog = new Fog(backgroundColor, 0.9 * MAX_DEPTH, MAX_DEPTH);
 
 // Add stats panel (for debugging)
-const stats = Stats()
+const stats = new Stats()
 // document.body.appendChild(stats.dom)
 
 // Feed trades into animation
