@@ -1,9 +1,8 @@
-module.exports = {
-  purge: [
-    './public/*.html',
-    './src/**/*.ts'
+export default {
+  content: [
+    './index.html',
+    './src/**/*.ts',
   ],
-  content: [],
   theme: {
     extend: {},
   },

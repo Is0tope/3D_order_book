@@ -4,6 +4,7 @@ import { FeedHandler, OrderBookEvent, TradeEvent } from './Feedhandler'
 export default class BinanceFeedHandler extends FeedHandler{
     private _msgBuffer: any[]
     private _hasReceivedSOW: boolean
+    private _snapshotTimer: ReturnType<typeof setTimeout> | undefined
 
     constructor() {
         super('Binance','wss://stream.binance.com:9443/stream')
@@ -42,9 +43,13 @@ export default class BinanceFeedHandler extends FeedHandler{
             ]
         })
         this.ws().send(payload)
-        setTimeout(async () => {
-            const response = await fetch(`https://api.binance.com/api/v3/depth?symbol=${this.getSymbol()}&limit=5000`)
+        const symbol = this.getSymbol()
+        this._snapshotTimer = setTimeout(async () => {
+            this._snapshotTimer = undefined
+            if (!this.isConnected() || this.getSymbol() !== symbol) return
+            const response = await fetch(`https://api.binance.com/api/v3/depth?symbol=${symbol}&limit=5000`)
             const data = await response.json()
+            if (!this.isConnected() || this.getSymbol() !== symbol) return
 
             const partial: OrderBookEvent = {
                 action: OrderBookAction.Partial,
@@ -61,6 +66,15 @@ export default class BinanceFeedHandler extends FeedHandler{
             }
             this._hasReceivedSOW = true
         },1000)
+    }
+
+    onDisconnect(): void {
+        if (this._snapshotTimer !== undefined) {
+            clearTimeout(this._snapshotTimer)
+            this._snapshotTimer = undefined
+        }
+        this._hasReceivedSOW = false
+        this.resetBuffer()
     }
 
     processDepthUpdateMessage(msg: any): OrderBookEvent {

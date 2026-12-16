@@ -1,7 +1,7 @@
-import { BoxBufferGeometry, BoxGeometry, Camera, Color, InstancedMesh, Material, MeshLambertMaterial, Object3D, Renderer, Scene, Vector3 } from 'three'
+import { BoxGeometry, Camera, Color, InstancedMesh, Material, MeshLambertMaterial, Object3D, Scene, Vector3, WebGLRenderer } from 'three'
 import SpriteText from 'three-spritetext';
-import { FirstPersonControls } from 'three/examples/jsm/controls/FirstPersonControls'
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
+import { FirstPersonControls } from 'three/examples/jsm/controls/FirstPersonControls.js'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { TradeEvent } from './feedhandlers/Feedhandler'
 import { L2Book, Side } from './L2Book'
 import { TradeIndicator } from './TradeIndicator'
@@ -54,7 +54,7 @@ export class BookAnimation {
     private _depth: number
     private _cumulative: boolean
     private _scene: Scene
-    private _renderer: Renderer
+    private _renderer: WebGLRenderer
     private _levelWidth = 1
     private _levelDepth = 1
     private _sizeBox: InstancedMesh<BoxGeometry, Material> | undefined
@@ -88,7 +88,7 @@ export class BookAnimation {
     private _cameraFPSControls: FirstPersonControls
     private _cameraOrbitControls: OrbitControls
 
-    constructor(scene: Scene, rederer: Renderer, camera: Camera, book: L2Book, numTicks: number, depth: number) {
+    constructor(scene: Scene, rederer: WebGLRenderer, camera: Camera, book: L2Book, numTicks: number, depth: number) {
         this._scene = scene
         this._renderer = rederer
         this._camera = camera
@@ -124,7 +124,7 @@ export class BookAnimation {
         console.log('Creating animation')
         this.setCameraMode(this._cameraMode)
 
-        const boxGeometry = new BoxBufferGeometry(this._levelWidth,1,1)
+        const boxGeometry = new BoxGeometry(this._levelWidth,1,1)
         const boxMaterial = new MeshLambertMaterial({ color: 0xffffff })
         this._sizeBox = new InstancedMesh(boxGeometry, boxMaterial, 2 * this._numTicks * this._depth)
         this._scene.add(this._sizeBox)
@@ -213,7 +213,7 @@ export class BookAnimation {
         let midPrice = 0
         // Mid is always rounded down to bid since best bid/ask can be right next to each other
         // and we do not have a cell for half way in between
-        if(asks.size === 0 && asks.size  === 0) {
+        if(bids.size === 0 && asks.size === 0) {
             midPrice = 0
         } else if(asks.size === 0) {
             midPrice = bestBid

@@ -1,0 +1,6 @@
+# Enforce a 7-day (10,080 minutes) minimum release age for all packages
+# to mitigate supply chain attacks from newly published compromised versions.
+minimumReleaseAge: 10080
+
+# Prevent transitive dependencies from resolving via exotic sources (git, tarballs).
+blockExoticSubdeps: true
