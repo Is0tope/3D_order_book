@@ -11,8 +11,8 @@ import { Clock, Color, Fog, HemisphereLight, PerspectiveCamera, PointLight, Scen
 
 // How often to update the animation
 const UPDATE_PERIOD_MS = 50
-const INITIAL_EXCHANGE = 'Kraken'
-const INITIAL_SYMBOL = 'XBT/USD'
+const INITIAL_EXCHANGE = 'Binance'
+const INITIAL_SYMBOL = 'BTCUSDT'
 const MAX_DEPTH = 400
 const NUM_TICKS_PER_SIDE = 200
 
@@ -36,7 +36,7 @@ animation.setTickSize(initialInstrument.tickSize)
 animation.create()
 
 // Connect to initial symbol
-feedManager.connect(INITIAL_EXCHANGE,INITIAL_SYMBOL)
+feedManager.connect(INITIAL_EXCHANGE, initialInstrument)
 
 // Add ambient light to provide general backgorund lighting
 const ambient = new HemisphereLight( 0x999999 ); // soft white light

@@ -3,6 +3,7 @@ import instruments from './instruments.json'
 export interface Instrument {
   symbol: string
   tickSize: number
+  marketId?: number
 }
 
 export class InstrumentRepository {
